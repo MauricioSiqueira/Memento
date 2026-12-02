@@ -38,6 +38,13 @@ const ICONES_POR_ROTA: Record<string, { ativo: NomeIcone; inativo: NomeIcone }> 
 };
 
 const ROTA_CRIAR_ALBUM = 'criar';
+
+const ROTULOS_POR_ROTA: Record<string, string> = {
+  index: 'Álbuns',
+  favoritos: 'Favoritos',
+  perfil: 'Personalização',
+  criar: 'Criar álbum ou entrar por QR Code',
+};
 const COR_ATIVA = '#4A3A35';
 const COR_INATIVA = '#B0A6A4';
 
@@ -86,6 +93,8 @@ export default function FluidGlass({ state, emitter, navigateToTab, insets }: Fl
                 key={route.key}
                 onPress={() => setFolhaCriarVisivel(true)}
                 hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={ROTULOS_POR_ROTA[route.name]}
                 className="h-full flex-1 items-center justify-center"
               >
                 <View className={`h-11 w-11 items-center justify-center rounded-full ${modoDaltonico ? 'bg-memento-accessible-accent' : 'bg-memento-action'}`}>
@@ -110,7 +119,15 @@ export default function FluidGlass({ state, emitter, navigateToTab, insets }: Fl
           const icones = ICONES_POR_ROTA[route.name] ?? ICONES_POR_ROTA.index;
 
           return (
-            <Pressable key={route.key} onPress={aoPressionar} hitSlop={8} className="h-full flex-1 items-center justify-center">
+            <Pressable
+              key={route.key}
+              onPress={aoPressionar}
+              hitSlop={8}
+              accessibilityRole="tab"
+              accessibilityLabel={ROTULOS_POR_ROTA[route.name]}
+              accessibilityState={{ selected: emFoco }}
+              className="h-full flex-1 items-center justify-center"
+            >
               <Ionicons
                 name={emFoco ? icones.ativo : icones.inativo}
                 size={24}
