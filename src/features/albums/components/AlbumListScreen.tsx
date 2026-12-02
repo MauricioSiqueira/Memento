@@ -61,8 +61,8 @@ export function AlbumListScreen({
           <View className="mt-10 items-center gap-3">
             <AccessibleText className="text-center text-sm text-memento-muted dark:text-memento-muted-dark">{error}</AccessibleText>
             {onRefresh && (
-              <TouchableOpacity onPress={onRefresh} accessibilityRole="button">
-                <AccessibleText className="text-sm font-semibold text-sky-500">Tentar novamente</AccessibleText>
+              <TouchableOpacity className="min-h-11 justify-center px-2" onPress={onRefresh} accessibilityRole="button">
+                <AccessibleText className="text-sm font-semibold text-memento-link dark:text-memento-link-dark">Tentar novamente</AccessibleText>
               </TouchableOpacity>
             )}
           </View>
@@ -72,7 +72,7 @@ export function AlbumListScreen({
 
         {onAddAlbum && (
           <TouchableOpacity
-            className={`mt-7 h-14 w-14 items-center justify-center rounded-full ${modoDaltonico ? 'bg-memento-accessible-accent' : 'bg-memento-accent'}`}
+            className={`mt-7 h-14 w-14 items-center justify-center rounded-full ${modoDaltonico ? 'bg-memento-accessible-accent' : 'bg-memento-action'}`}
             onPress={onAddAlbum}
             activeOpacity={0.85}
             accessibilityRole="button"

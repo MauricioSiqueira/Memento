@@ -63,7 +63,7 @@ export default function TelaScanner() {
           Precisamos da câmera para ler o QR Code do álbum.
         </AccessibleText>
         <Pressable
-          className="rounded-full bg-memento-accent px-6 py-3"
+          className="rounded-full bg-memento-action px-6 py-3"
           onPress={permissao.canAskAgain ? solicitarPermissao : () => Linking.openSettings()}
           accessibilityRole="button"
         >

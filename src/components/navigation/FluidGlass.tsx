@@ -88,7 +88,7 @@ export default function FluidGlass({ state, emitter, navigateToTab, insets }: Fl
                 hitSlop={8}
                 className="h-full flex-1 items-center justify-center"
               >
-                <View className={`h-11 w-11 items-center justify-center rounded-full ${modoDaltonico ? 'bg-memento-accessible-accent' : 'bg-memento-accent'}`}>
+                <View className={`h-11 w-11 items-center justify-center rounded-full ${modoDaltonico ? 'bg-memento-accessible-accent' : 'bg-memento-action'}`}>
                   <Ionicons name="add" size={26} color="#FFFFFF" />
                 </View>
               </Pressable>

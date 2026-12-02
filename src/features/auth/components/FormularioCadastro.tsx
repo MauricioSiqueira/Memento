@@ -1,6 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
 
+import { AccessibleText } from '@/components/ui/AccessibleText';
+
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import {
@@ -40,6 +42,9 @@ export function FormularioCadastro({ aoCadastrar }: FormularioCadastroProps) {
         mensagemErro={erros.email}
       />
 
+      <AccessibleText className="-mt-1 mb-2 ml-1 text-sm text-memento-muted dark:text-memento-muted-dark">
+        A senha precisa ter de 8 a 16 caracteres, com letra maiúscula, minúscula, número e símbolo.
+      </AccessibleText>
       <Input
         iconName="lock"
         placeholder="Senha"

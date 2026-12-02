@@ -70,6 +70,8 @@ export function VisualizadorFotos({ visivel, fotos, indiceInicial, aoFechar, aoR
           style={{ top: topoSeguro + 12 }}
           onPress={aoFechar}
           hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Fechar foto"
         >
           <Feather name="x" size={24} color="#FFFFFF" />
         </Pressable>

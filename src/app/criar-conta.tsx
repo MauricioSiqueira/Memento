@@ -79,16 +79,18 @@ export default function TelaCriarConta() {
           showsVerticalScrollIndicator={false}
         >
           <TouchableOpacity
-            className="mt-2 h-10 w-10 justify-center"
+            className="mt-2 h-11 w-11 justify-center"
             onPress={() => router.back()}
             hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel="Voltar para o login"
           >
             <Feather name="arrow-left" size={22} color={temaEscuro ? '#FFF8F6' : '#4A3A35'} />
           </TouchableOpacity>
 
           <View className="mb-6 mt-3">
             <AccessibleText className="mb-2 text-2xl font-bold text-memento-ink dark:text-memento-ink-dark">Crie sua conta</AccessibleText>
-            <AccessibleText className="text-sm leading-5 text-[#666666] dark:text-memento-muted-dark">
+            <AccessibleText className="text-sm leading-5 text-memento-muted dark:text-memento-muted-dark">
               Preencha os dados abaixo para começar a{" "}
               <AccessibleText className="font-bold text-memento-ink dark:text-memento-ink-dark">
                 guardar suas memórias.
@@ -102,8 +104,8 @@ export default function TelaCriarConta() {
 
           <View className="mt-6 flex-row items-center justify-center">
             <AccessibleText className="text-sm text-memento-muted dark:text-memento-muted-dark">Já tem uma conta? </AccessibleText>
-            <TouchableOpacity onPress={() => router.back()}>
-              <AccessibleText className="text-sm font-semibold text-sky-500">Entrar</AccessibleText>
+            <TouchableOpacity className="min-h-11 justify-center px-1" onPress={() => router.back()} accessibilityRole="link">
+              <AccessibleText className="text-sm font-semibold text-memento-link dark:text-memento-link-dark">Entrar</AccessibleText>
             </TouchableOpacity>
           </View>
         </ScrollView>
