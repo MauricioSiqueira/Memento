@@ -257,7 +257,17 @@ Depois de preencher, registre: <b>menu antes</b> (hoje: Álbuns · Favoritos · 
 </tbody></table></div>
 <h3>Relatório de ferramenta automática: antes e depois</h3>
 <p>O app é nativo, então <b>Lighthouse/WAVE/axe</b> rodam na versão web (<code>npx expo start --web</code>, abrir em Chrome). Para o dispositivo, use o <b>Accessibility Inspector</b> (Xcode) ou o <b>Accessibility Scanner</b> (Android). Rode nas mesmas 4 telas antes e depois das correções.</p>
-<div class="box"><b>Medição já feita (02/12/2026), axe-core 4.10.2 na versão web, depois das correções.</b> Login: 4 tipos de achado. <i>color-contrast</i> (2 nós): o axe lê o placeholder como <code>#9ca3af</code> (2,34:1), mas o estilo computado no navegador é <code>#7A6C68</code> (4,65:1). Tratar como falso positivo do axe, que não resolve a variável CSS do React Native Web, e confirmar com o Accessibility Inspector no celular. <i>image-alt</i> (2 nós): as polaroides decorativas do login, que o <code>expo-image</code> não repassa o <code>alt</code> na web. <i>region</i> (6 nós): React Native Web não gera landmarks. <i>document-title</i> foi corrigido (título "Memento"). Criar conta: apenas color-contrast (placeholders, mesmo caso) e region. Faltou o "antes", que só dá para medir voltando ao commit anterior.</div>
+<div class="box"><b>Medição feita em 02/12/2026 (axe-core 4.10.2, versão web).</b> "Antes" = commit <code>fdd38da</code> (main); "depois" = commit <code>ffb84b7</code>. Contagem de elementos com violação.
+<div class="tw"><table><thead><tr><th>Tela</th><th>Regra</th><th>Antes</th><th>Depois</th><th>Observação</th></tr></thead><tbody>
+<tr><td rowspan="4">Login</td><td>color-contrast</td><td class="n">5</td><td class="n">2</td><td>Saíram: texto branco do botão e os 2 links <code>#0ea5e9</code>. Restaram os 2 placeholders (ver abaixo).</td></tr>
+<tr><td>document-title</td><td class="n">1</td><td class="n">0</td><td>Título "Memento" na aba.</td></tr>
+<tr><td>image-alt</td><td class="n">2</td><td class="n">2</td><td>Polaroides decorativas; o <code>expo-image</code> não repassa o <code>alt</code> na web. Não resolvido.</td></tr>
+<tr><td>region</td><td class="n">7</td><td class="n">6</td><td>React Native Web não gera landmarks.</td></tr>
+<tr><td rowspan="3">Criar conta</td><td>color-contrast</td><td class="n">7</td><td class="n">5</td><td>Saíram: botão e link. Restaram os 5 placeholders.</td></tr>
+<tr><td>document-title</td><td class="n">1</td><td class="n">0</td><td>—</td></tr>
+<tr><td>region</td><td class="n">10</td><td class="n">10</td><td>Mesmo motivo.</td></tr>
+</tbody></table></div>
+<b>Sobre os placeholders:</b> o axe os lê como <code>#9ca3af</code> (2,34:1) tanto antes quanto depois. O estilo computado no navegador depois da correção é <code>#7A6C68</code> (4,65:1). O axe não resolve a variável CSS que o React Native Web usa, então esse achado é um falso positivo na ferramenta e deve ser confirmado no Accessibility Inspector (iOS) ou no Accessibility Scanner (Android). Também medidos antes: campos sem <code>aria-label</code> (0 de 2 rotulados no login) e depois (2 de 2). Telas Álbuns e Personalização não foram medidas, pois exigem a API rodando.</div>
 <div class="todo"><b>A coletar:</b>
 <div class="tw"><table><thead><tr><th>Tela</th><th>Ferramenta</th><th>Nota/erros ANTES</th><th>Correção feita</th><th>Nota/erros DEPOIS</th></tr></thead><tbody>
 <tr><td>Login</td><td>Lighthouse (Accessibility)</td><td></td><td></td><td></td></tr>
