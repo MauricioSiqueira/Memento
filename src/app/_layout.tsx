@@ -1,7 +1,8 @@
 import '@/global.css';
 
 import { Stack } from 'expo-router';
-import { View } from 'react-native';
+import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 
 import { PreferencesProvider } from '@/contexts/preferences-context';
 import { AlbunsProvider } from '@/features/albums/context/albuns-context';
@@ -9,6 +10,10 @@ import { AuthProvider, useAuth } from '@/features/auth/context/auth-context';
 
 function Rotas() {
   const { status } = useAuth();
+
+  useEffect(() => {
+    if (Platform.OS === 'web') document.title = 'Memento';
+  }, []);
 
   // Enquanto a sessão salva é verificada, não mostra nenhuma tela (evita piscar o login).
   if (status === 'carregando') {

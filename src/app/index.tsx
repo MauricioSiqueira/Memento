@@ -82,6 +82,10 @@ export default function TelaInicial() {
                 source="https://picsum.photos/seed/sunset/200/250"
                 style={{ width: 90, height: 110 }}
                 contentFit="cover"
+                alt="Foto de exemplo"
+                role="presentation"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
               />
               <AccessibleText className="absolute -bottom-2 -left-3 text-[28px]">🌸</AccessibleText>
             </View>
@@ -93,6 +97,10 @@ export default function TelaInicial() {
                 source="https://picsum.photos/seed/field/200/250"
                 style={{ width: 90, height: 110 }}
                 contentFit="cover"
+                alt="Foto de exemplo"
+                role="presentation"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
               />
               <AccessibleText className="absolute -bottom-1 -right-2 text-[28px]">🌸</AccessibleText>
             </View>
