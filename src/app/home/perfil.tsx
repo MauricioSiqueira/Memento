@@ -21,7 +21,7 @@ import { useAuth } from "@/features/auth/context/auth-context";
 import { validarNomeUsuario } from "@/features/auth/utils/validacao";
 import { mensagemDeErro } from "@/services/api/erros";
 
-const COR_SAIR = "#E0637A";
+const COR_SAIR = "#B3263E";
 
 const AVATAR_PADRAO = "https://picsum.photos/seed/perfil/200/200";
 
@@ -190,7 +190,7 @@ export default function TelaPersonalizacao() {
               contentFit="cover"
             />
             <TouchableOpacity
-              className={`absolute bottom-0 right-0 h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-memento-canvas ${modoDaltonico ? 'bg-memento-accessible-accent' : 'bg-memento-accent'}`}
+              className={`absolute bottom-0 right-0 h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-memento-canvas ${modoDaltonico ? 'bg-memento-accessible-accent' : 'bg-memento-action'}`}
               onPress={() => setFolhaFotoVisivel(true)}
               hitSlop={8}
               accessibilityRole="button"
@@ -261,9 +261,11 @@ export default function TelaPersonalizacao() {
         <TouchableOpacity
           className="mt-6 flex-row items-center justify-center gap-2 py-4"
           onPress={aoSairDaConta}
+          accessibilityRole="button"
+          accessibilityLabel="Sair da conta"
         >
-          <Feather name="log-out" size={18} color={modoDaltonico ? '#A33A00' : COR_SAIR} />
-          <AccessibleText className={`text-[15px] font-semibold ${modoDaltonico ? 'text-memento-accessible-danger' : 'text-memento-danger'}`}>
+          <Feather name="log-out" size={18} color={temaEscuro ? (modoDaltonico ? '#FF9A7A' : '#E0637A') : (modoDaltonico ? '#A33A00' : COR_SAIR)} />
+          <AccessibleText className={`text-[15px] font-semibold ${modoDaltonico ? 'text-memento-accessible-danger dark:text-memento-accessible-danger-dark' : 'text-memento-danger dark:text-memento-danger-dark'}`}>
             Sair da conta
           </AccessibleText>
         </TouchableOpacity>

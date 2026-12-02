@@ -1,0 +1,436 @@
+<title>Memento Portfólio UX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: coluna única de leitura (68ch) com sumário lateral em telas largas; paleta herdada do tailwind.config.js do app. */
+:root{
+  --bg:#FAF5F2; --surface:#FFFFFF; --fg:#4A3A35; --muted:#6A5A55; --line:#E4DAD5;
+  --link:#005A9C; --accent:#F29CBA; --ok:#1F6B3A; --warn:#8A5A00; --bad:#A33A00;
+  --okbg:#E6F2EA; --warnbg:#FFF1D6; --badbg:#FBE4DA; --todo:#EFE7F7; --todofg:#4B2E83;
+  --code:#F1E9E4;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#181517; --surface:#252124; --fg:#FFF8F6; --muted:#C9BCB8; --line:#40383C;
+  --link:#7DB8F0; --accent:#F29CBA; --ok:#7FD0A0; --warn:#F2C26B; --bad:#FFA47A;
+  --okbg:#1E3326; --warnbg:#3A2F17; --badbg:#3E2318; --todo:#2E2542; --todofg:#CDB8F5; --code:#2E282B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#181517; --surface:#252124; --fg:#FFF8F6; --muted:#C9BCB8; --line:#40383C;
+  --link:#7DB8F0; --accent:#F29CBA; --ok:#7FD0A0; --warn:#F2C26B; --bad:#FFA47A;
+  --okbg:#1E3326; --warnbg:#3A2F17; --badbg:#3E2318; --todo:#2E2542; --todofg:#CDB8F5; --code:#2E282B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);padding-block:0 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1.5rem);align-self:start;font-size:.85rem;padding-top:3rem}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:.25rem 0;border-left:2px solid var(--line);padding-left:.75rem}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--link);border-color:var(--link)}
+main{min-width:0;max-width:760px}
+@media(max-width:860px){.wrap{display:block}nav.toc{display:none}}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-head);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.6rem;margin-top:4rem;padding-top:1.2rem;border-top:2px solid var(--fg)}
+h3{font-size:1.1rem;margin-top:2rem}
+p,ul,ol{margin:.8rem 0}
+li{margin:.25rem 0}
+.kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.cover{padding-top:3rem}
+header.cover p.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;font-size:.85rem;color:var(--muted);margin-top:1rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:.1rem .5rem;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}
+.t-bad{background:var(--badbg);color:var(--bad)}.t-todo{background:var(--todo);color:var(--todofg)}
+.legend{display:grid;gap:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin-top:1.6rem;font-size:.9rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.todo{border:2px dashed var(--todofg);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0;background:transparent}
+.todo>b:first-child{color:var(--todofg);font-family:var(--f-head)}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--code)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+.sw{display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line);vertical-align:-.2em;margin-right:.4em}
+pre.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cols>*{min-width:0}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.ab{grid-template-columns:1fr}}
+.btn-a,.btn-b{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;color:#fff;font-weight:600;font-size:18px;margin:.6rem 0}
+.btn-a{background:#F29CBA}.btn-b{background:#005A9C}
+.sev{font-variant-numeric:tabular-nums;font-weight:600}
+footer{margin-top:4rem;color:var(--muted);font-size:.85rem}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Sumário">
+  <a href="#resumo">Resumo</a><a href="#historia">1. História do projeto</a><a href="#ia">2. Arquitetura da informação</a>
+  <a href="#ds">3. Design system</a><a href="#a11y">4. Acessibilidade</a><a href="#validacao">5. Avaliação e validação</a>
+  <a href="#produto">6. Produto e experiência</a><a href="#changelog">7. Changelog</a><a href="#apresentacao">8. Apresentação</a><a href="#checklist">9. Checklist da 3ª AV</a>
+</nav>
+<main>
+<header class="cover">
+  <div class="kicker">Portfólio de UX · 3ª avaliação · 02/12/2026</div>
+  <h1>Memento</h1>
+  <p class="lead">Aplicativo para criar álbuns de fotos e compartilhá-los por link ou QR Code. Este documento conta o projeto do problema até a solução validada e aponta, sem maquiagem, o que ainda depende de teste com pessoas reais.</p>
+  <div class="meta"><span>App: Expo 58 · React Native 0.88 · NativeWind</span><span>API: .NET 8 · PostgreSQL · Azure Blob</span><span>Autor: <b>[seu nome]</b></span></div>
+</header>
+
+<section id="resumo">
+<h2>Resumo e legenda</h2>
+<p>Tudo o que está marcado como <span class="tag t-ok">Evidência no código</span> foi conferido nos repositórios <code>Memento</code> e <code>Memento.backend</code> (os contrastes foram calculados pela fórmula WCAG). O que exige pessoas, ferramenta ou o Figma aparece como <span class="tag t-todo">A coletar</span> em caixas tracejadas, com o roteiro pronto e a tabela para preencher. Nenhum resultado de teste foi inventado.</p>
+<div class="legend" role="note">
+  <div><span class="tag t-ok">Evidência no código</span> lido direto do repositório ou calculado.</div>
+  <div><span class="tag t-warn">Problema encontrado</span> falha real, com arquivo de origem, ainda sem correção.</div>
+  <div><span class="tag t-todo">A coletar</span> dado que só existe depois do teste com usuários, da ferramenta ou do Figma.</div>
+</div>
+<div class="box"><b>Os 6 problemas mais graves que a revisão do código achou</b>
+<ol>
+<li>"Esqueceu sua senha?" é tocável, mas não faz nada. A API também não tem a rota.</li>
+<li>Texto branco no botão rosa tem contraste <b>2,05:1</b> (mínimo 4,5:1). O modo daltônico corrige (7,14:1), mas só quem ativa.</li>
+<li>Campos de formulário usam só <code>placeholder</code> como rótulo. Leitor de tela não recebe label e o rótulo some ao digitar.</li>
+<li>Mensagens de erro dos campos não são anunciadas (sem <code>accessibilityRole="alert"</code> nem live region). Só o erro geral do login é.</li>
+<li>Não existe página 404 (nenhum <code>+not-found.tsx</code> em <code>src/app</code>).</li>
+<li>Várias áreas de toque ficam abaixo de 44 px (voltar da criação de conta 40×40, visualizador 40×40, links de texto sem altura mínima).</li>
+</ol></div>
+</section>
+
+<section id="historia">
+<h2>1. História do projeto</h2>
+<h3>Problema</h3>
+<p>Fotos de eventos em grupo (viagens, festas, formaturas) ficam espalhadas em vários celulares e conversas. Reunir tudo exige pedir foto por foto, e compartilhar por apps de mensagem comprime a imagem.</p>
+<div class="todo"><b>A coletar:</b> uma frase do problema com a fala de pelo menos um usuário entrevistado (citação literal, nome fictício ou iniciais, data da conversa).</div>
+<h3>Solução</h3>
+<ul>
+<li>Cada pessoa cria uma conta, cria um álbum e mostra um <b>QR Code</b>. Quem escaneia entra como membro e passa a enviar fotos para o mesmo álbum.</li>
+<li>O dono renomeia, exclui, remove fotos de qualquer pessoa e pode invalidar o link. Membros removem só as próprias fotos. <span class="tag t-ok">Evidência no código</span> (<code>README</code> do backend, tabela <code>AlbunsUsuarios</code>).</li>
+<li>As fotos ficam em armazenamento privado e só aparecem para quem tem permissão. Foto sem permissão responde 404, sem revelar que existe.</li>
+<li>Acessibilidade vem embutida no app: tema escuro, "Texto maior" (+20%) e "Modo daltônico" na aba Personalização.</li>
+</ul>
+<h3>Linha do tempo</h3>
+<div class="tw"><table><thead><tr><th>Data</th><th>Marco</th><th>Origem</th></tr></thead><tbody>
+<tr><td class="n">08/09/2026</td><td>Tela de login inicial, a partir do design</td><td>commit 3bbb0d1</td></tr>
+<tr><td class="n">14/10/2026</td><td>Nova paleta, refatoração por <code>features/</code>, texto maior, tema escuro</td><td>d14b0bf … 9ecd826</td></tr>
+<tr><td class="n">21/10/2026</td><td>Modo daltônico, escanear QR Code, adicionar e remover fotos</td><td>39ac90c</td></tr>
+<tr><td class="n">24/11/2026</td><td>API (.NET 8) integrada: login com refresh rotativo, álbuns, upload, convite</td><td>fdd38da</td></tr>
+<tr><td class="n">02/12/2026</td><td>3ª AV: validação com usuários, WCAG, design system, IA</td><td>este documento</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ia">
+<h2>2. Arquitetura da informação</h2>
+<h3>Mapa do site <span class="tag t-ok">Evidência no código</span></h3>
+<p>Montado a partir de <code>src/app/_layout.tsx</code> (rotas protegidas com <code>Stack.Protected</code>) e <code>src/app/home/_layout.tsx</code> (abas).</p>
+<pre class="mermaid">
+flowchart TD
+  A[Abrir o app] --> S{Tem sessão?}
+  S -- Não --> L[Login]
+  L --> CC[Criar conta]
+  S -- Sim --> H[Home com 4 abas]
+  H --> H1[Álbuns]
+  H --> H2[Favoritos]
+  H --> H3[+ Criar álbum]
+  H --> H4[Personalização]
+  H1 --> AL[Álbum]
+  H2 --> AL
+  AL --> F[Visualizador de foto]
+  AL --> Q[QR Code do álbum]
+  AL --> SEL[Seleção para remover]
+  H3 --> NA[Novo álbum]
+  H3 --> SC[Escanear QR Code]
+  H4 --> P1[Foto e nome de usuário]
+  H4 --> P2[Tema, texto maior, daltônico]
+  H4 --> P3[Sair da conta]
+  CV[Link memento://convite] --> AL
+</pre>
+<h3>Fluxograma da tarefa principal: "Compartilhar um álbum com um amigo"</h3>
+<pre class="mermaid">
+flowchart TD
+  I([Início]) --> A[Toca em + Criar álbum]
+  A --> B[Informa o nome do álbum]
+  B --> C[Adiciona fotos da galeria]
+  C --> D[Toca em QR Code]
+  D --> E[Amigo escaneia em Criar, Escanear]
+  E --> V{Convite válido?}
+  V -- Sim --> F([Amigo vê o álbum e envia fotos])
+  V -- Não --> G[Aviso: convite inválido ou substituído] --> H[Dono gera novo QR] --> E
+</pre>
+<h3>Card sorting</h3>
+<p>Sugestão: <b>card sorting aberto</b>, 5 a 8 participantes, 10 minutos cada, com os 14 cartões abaixo (são as funções reais do app).</p>
+<div class="box"><b>Cartões:</b> Criar álbum · Entrar por QR Code · Mostrar QR Code do álbum · Adicionar fotos · Remover fotos · Favoritar álbum · Ver favoritos · Trocar foto de perfil · Alterar nome de usuário · Tema escuro · Texto maior · Modo daltônico · Sair da conta · Renomear/Excluir álbum</div>
+<div class="todo"><b>A coletar: resultado do card sorting.</b>
+<div class="tw"><table><thead><tr><th>Participante</th><th>Grupos que criou (nome dado → cartões)</th></tr></thead><tbody><tr><td>P1</td><td></td></tr><tr><td>P2</td><td></td></tr><tr><td>P3</td><td></td></tr><tr><td>P4</td><td></td></tr><tr><td>P5</td><td></td></tr></tbody></table></div>
+Depois de preencher, registre: <b>menu antes</b> (hoje: Álbuns · Favoritos · Criar álbum · Personalização) → <b>menu depois</b>, e qual agrupamento motivou cada mudança.</div>
+<div class="box"><b>Hipótese para o teste, vinda do código.</b> A aba <i>Criar álbum</i> também serve para <i>entrar em um álbum por QR Code</i> (<code>criar.tsx</code> abre a folha de ações). Quem quer só entrar pode não procurar ali. A aba <i>Personalização</i> guarda também "Sair da conta" e a foto de perfil, que muita gente espera em "Perfil".</div>
+<h3>Tree testing</h3>
+<p>Mostre apenas a árvore de textos (sem visual) e pergunte "onde você clicaria para…". Registre o caminho e se foi direto, com hesitação ou errado.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Tarefa</th><th>Caminho esperado</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th></tr></thead><tbody>
+<tr><td>1</td><td>Entrar no álbum de um amigo que mostrou o QR Code</td><td>Criar álbum → Escanear QR Code</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>Ver só os álbuns que você marcou com estrela</td><td>Favoritos</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>Aumentar o tamanho das letras</td><td>Personalização → Texto maior</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>Trocar sua foto</td><td>Personalização → foto de perfil</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td>Apagar uma foto que você enviou</td><td>Álbuns → álbum → foto → Remover</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td>Sair da sua conta</td><td>Personalização → Sair da conta</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<div class="todo"><b>A coletar:</b> taxa de acerto direto por tarefa e uma frase com o ajuste feito (ou a justificativa de não ajustar).</div>
+</section>
+
+<section id="ds">
+<h2>3. Design system</h2>
+<p>Os tokens vêm de <code>tailwind.config.js</code> (prefixo <code>memento-*</code>). A coluna de contraste foi calculada aqui; limite WCAG AA: <b>4,5:1</b> para texto normal, <b>3:1</b> para texto grande (≥24 px, ou ≥18,66 px em negrito) e para ícones e bordas de campos.</p>
+<h3>Paleta e contrastes <span class="tag t-ok">Evidência no código</span></h3>
+<div class="tw"><table><thead><tr><th>Uso</th><th>Primeiro plano</th><th>Fundo</th><th>Razão</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Texto principal (<code>ink</code>)</td><td><span class="sw" style="background:#4A3A35"></span>#4A3A35</td><td>#FAF5F2</td><td class="n">9,96</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Texto secundário (<code>muted</code>)</td><td><span class="sw" style="background:#6A5A55"></span>#6A5A55</td><td>#FAF5F2</td><td class="n">6,05</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Placeholder</td><td><span class="sw" style="background:#B0A6A4"></span>#B0A6A4</td><td>#FAF5F2</td><td class="n">2,20</td><td><span class="tag t-bad">Falha</span></td></tr>
+<tr><td>Texto do botão (rosa padrão)</td><td>#FFFFFF</td><td><span class="sw" style="background:#F29CBA"></span>#F29CBA</td><td class="n">2,05</td><td><span class="tag t-bad">Falha</span></td></tr>
+<tr><td>Texto do botão (modo daltônico)</td><td>#FFFFFF</td><td><span class="sw" style="background:#005A9C"></span>#005A9C</td><td class="n">7,14</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Erro <code>danger</code> sobre cartão branco</td><td><span class="sw" style="background:#E0637A"></span>#E0637A</td><td>#FFFFFF</td><td class="n">3,37</td><td><span class="tag t-bad">Falha</span> (texto <code>text-xs</code>)</td></tr>
+<tr><td>Erro <code>accessible-danger</code> sobre canvas</td><td><span class="sw" style="background:#A33A00"></span>#A33A00</td><td>#FAF5F2</td><td class="n">6,14</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Links <code>sky-500</code> (Criar conta, Esqueceu a senha)</td><td><span class="sw" style="background:#0EA5E9"></span>#0EA5E9</td><td>#FFFFFF</td><td class="n">2,77</td><td><span class="tag t-bad">Falha</span></td></tr>
+<tr><td>Subtítulo do login (#666666)</td><td>#666666</td><td>#FFFFFF</td><td class="n">5,74</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Borda do campo (<code>line</code>)</td><td>#EFEAE7</td><td>#FAF5F2</td><td class="n">1,10</td><td><span class="tag t-bad">Falha</span> (mín. 3:1 para componentes)</td></tr>
+<tr><td>Escuro: texto principal</td><td>#FFF8F6</td><td>#181517</td><td class="n">17,27</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Escuro: texto secundário</td><td>#C9BCB8</td><td>#181517</td><td class="n">9,81</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Escuro: placeholder</td><td>#A99DA2</td><td>#252124</td><td class="n">6,08</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Escuro: erro <code>danger</code></td><td>#E0637A</td><td>#252124</td><td class="n">4,72</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>Escuro + daltônico: erro <code>accessible-danger</code></td><td>#A33A00</td><td>#252124</td><td class="n">2,39</td><td><span class="tag t-bad">Falha</span> (a combinação piora o erro)</td></tr>
+<tr><td>Escuro: link <code>sky-500</code></td><td>#0EA5E9</td><td>#252124</td><td class="n">5,73</td><td><span class="tag t-ok">Passa</span></td></tr>
+</tbody></table></div>
+<div class="box"><b>Correções já aplicadas em <code>tailwind.config.js</code>; os valores da tabela acima são os de antes.</b> Rosa <code>#F29CBA</code> fica só como decoração. Valores propostos: Botão padrão: usar <code>#005A9C</code> sempre, ou escurecer o rosa para pelo menos <code>#B0386A</code> com texto branco; o rosa <code>#F29CBA</code> fica só como decoração. Links: <code>#0369A1</code> no claro (5,9:1). Erro claro: <code>#B3263E</code>. Erro no escuro com daltônico: <code>#FF9A7A</code>. Placeholder: <code>#7A6C68</code>. Borda de campo: <code>#9C8F8A</code>.</div>
+<h3>Tipografia e escala <span class="tag t-ok">Evidência no código</span></h3>
+<div class="tw"><table><thead><tr><th>Papel</th><th>Classe</th><th>Normal</th><th>Texto maior (+1 degrau)</th></tr></thead><tbody>
+<tr><td>Legenda e erro</td><td><code>text-xs</code></td><td class="n">12 px</td><td class="n">14 px (<code>text-sm</code>)</td></tr>
+<tr><td>Texto de apoio, links</td><td><code>text-sm</code></td><td class="n">14 px</td><td class="n">16 px</td></tr>
+<tr><td>Campo, corpo</td><td><code>text-base</code></td><td class="n">16 px</td><td class="n">18 px</td></tr>
+<tr><td>Botão</td><td><code>text-lg</code> semibold</td><td class="n">18 px</td><td class="n">20 px</td></tr>
+<tr><td>Título de tela</td><td><code>text-2xl</code> / <code>text-[22px]</code> bold</td><td class="n">24 / 22 px</td><td class="n">30 / 26 px</td></tr>
+</tbody></table></div>
+<p>Fonte: a do sistema (San Francisco no iOS, Roboto no Android). A troca de degrau vem do mapa <code>TAMANHOS_MAIORES</code> em <code>AccessibleText.tsx</code>. O erro em 12 px é o menor texto do app e merece subir para 14 px.</p>
+<h3>Espaçamentos e formas <span class="tag t-ok">Evidência no código</span></h3>
+<div class="tw"><table><thead><tr><th>Token</th><th>Valor</th><th>Onde</th></tr></thead><tbody>
+<tr><td>Gutter de tela</td><td class="n">24 px (<code>px-6</code>)</td><td>Todas as telas</td></tr>
+<tr><td>Padding do cartão</td><td class="n">24 px (<code>p-6</code>), raio 24 px</td><td>Cartão de formulário</td></tr>
+<tr><td>Altura de controle</td><td class="n">56 px (<code>h-14</code>)</td><td>Botão, campo, botão +</td></tr>
+<tr><td>Espaço entre campos</td><td class="n">16 px (<code>mb-4</code>)</td><td>Input</td></tr>
+<tr><td>Raios</td><td class="n">botão 999 · campo 16 · card de álbum 20</td><td>—</td></tr>
+<tr><td>Grade de fotos</td><td class="n">3 colunas, espaço 4 px</td><td>Tela do álbum</td></tr>
+</tbody></table></div>
+<h3>Componentes e estados</h3>
+<p>Existem em código: <code>Button</code>, <code>Input</code>, <code>AlbumCard</code>, <code>FolhaAcoes</code>, <code>AccessibleText</code>, <code>ImagemAutenticada</code>. Alerta é o <code>Alert</code> nativo e não há componente próprio. Estados: ✔ implementado · ✖ ausente.</p>
+<div class="tw"><table><thead><tr><th>Componente</th><th>Normal</th><th>Hover</th><th>Foco</th><th>Desabilitado</th><th>Erro</th><th>Sucesso</th></tr></thead><tbody>
+<tr><td>Botão</td><td>✔</td><td>✖ (só <code>active:opacity-80</code>)</td><td>✖</td><td>✔ (<code>disabled</code>, sem estilo visual próprio)</td><td>—</td><td>✖</td></tr>
+<tr><td>Input</td><td>✔</td><td>✖</td><td>✖ (sem anel de foco)</td><td>✖</td><td>✔ borda + texto</td><td>✖</td></tr>
+<tr><td>Card de álbum</td><td>✔</td><td>✖</td><td>✖</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Alerta</td><td colspan="6">✖ Só <code>Alert.alert</code> nativo. Criar um componente com variantes erro, sucesso e aviso: ícone + texto + cor.</td></tr>
+</tbody></table></div>
+<div class="todo"><b>A coletar (Figma):</b> link do arquivo, print da página "Componentes" e print de uma tela montada com instâncias deles. Para provar o uso real: em cada tela, selecione um botão e mostre no painel que é uma <i>instância</i> do componente principal.</div>
+<h3>Coerência Figma ↔ código</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Figma</th><th>Código</th><th>Igual?</th></tr></thead><tbody>
+<tr><td>Cor do botão primário</td><td></td><td>#F29CBA (padrão) / #005A9C (daltônico)</td><td></td></tr>
+<tr><td>Altura do botão e do campo</td><td></td><td>56 px</td><td></td></tr>
+<tr><td>Raio do botão</td><td></td><td>999 (pílula)</td><td></td></tr>
+<tr><td>Tamanho do texto de erro</td><td></td><td>12 px</td><td></td></tr>
+<tr><td>Ordem das abas</td><td></td><td>Álbuns · Favoritos · Criar · Personalização</td><td></td></tr>
+<tr><td>Tela 404, estado vazio</td><td></td><td>404 ainda não existe</td><td></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="a11y">
+<h2>4. Acessibilidade (WCAG 2.2)</h2>
+<h3>Revisão do código <span class="tag t-ok">Evidência no código</span></h3>
+<div class="tw"><table><thead><tr><th>Critério</th><th>Achado</th><th>Arquivo</th><th>Situação</th></tr></thead><tbody>
+<tr><td>1.3.1 / 3.3.2 Rótulos</td><td>Campos sem <code>accessibilityLabel</code>; o placeholder faz o papel de rótulo e some ao digitar.</td><td>Input.tsx</td><td><span class="tag t-bad">Falha</span></td></tr>
+<tr><td>3.3.1 Erro identificado</td><td>Erro aparece em texto junto ao campo, além da borda (não depende só de cor).</td><td>Input.tsx</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>4.1.3 Mensagens de status</td><td>Erro de campo sem <code>alert</code> ou <code>accessibilityLiveRegion</code>. O erro geral do login tem <code>role="alert"</code>.</td><td>Input.tsx, index.tsx</td><td><span class="tag t-bad">Falha</span></td></tr>
+<tr><td>1.4.3 Contraste</td><td>Ver tabela do design system: botão, links, erro claro, placeholder.</td><td>tailwind.config.js</td><td><span class="tag t-bad">Falha</span></td></tr>
+<tr><td>1.4.1 Uso de cor</td><td>Modo daltônico troca rosa por azul e vermelho por laranja-escuro. Favorito usa estrela cheia ou vazia (forma), não só cor.</td><td>Button.tsx, AlbumCard.tsx</td><td><span class="tag t-ok">Passa</span></td></tr>
+<tr><td>4.1.2 Nome, função, valor</td><td>Botão, botão +, favorito, switches e remover têm role e label. Faltam: voltar (criar conta), fechar no visualizador, "Criar conta" e "Entrar" (links), "Esqueceu sua senha?", card de álbum (Pressable sem label).</td><td>vários</td><td><span class="tag t-warn">Parcial</span></td></tr>
+<tr><td>1.1.1 Conteúdo não textual</td><td>Polaroides e emojis 🌸 decorativos do login não estão escondidos do leitor de tela. Fotos dos álbuns não têm descrição (esperado em fotos pessoais, mas o card deveria dizer o nome do álbum).</td><td>index.tsx, AlbumCard.tsx</td><td><span class="tag t-warn">Parcial</span></td></tr>
+<tr><td>2.5.8 Tamanho do alvo</td><td>Ver auditoria de 44 px na seção 6.</td><td>vários</td><td><span class="tag t-warn">Parcial</span></td></tr>
+<tr><td>2.4.7 Foco visível</td><td>Sem estilo de foco em campo ou botão (relevante para teclado externo e web).</td><td>Button.tsx, Input.tsx</td><td><span class="tag t-bad">Falha</span></td></tr>
+<tr><td>1.4.4 Redimensionar texto</td><td>"Texto maior" aumenta ~20% por tela. Alturas fixas <code>h-14</code> nos controles podem cortar o texto se o usuário usar fonte do sistema em 200%.</td><td>AccessibleText.tsx</td><td><span class="tag t-todo">Testar</span></td></tr>
+</tbody></table></div>
+<h3>Relatório de ferramenta automática: antes e depois</h3>
+<p>O app é nativo, então <b>Lighthouse/WAVE/axe</b> rodam na versão web (<code>npx expo start --web</code>, abrir em Chrome). Para o dispositivo, use o <b>Accessibility Inspector</b> (Xcode) ou o <b>Accessibility Scanner</b> (Android). Rode nas mesmas 4 telas antes e depois das correções.</p>
+<div class="box"><b>Medição feita em 02/12/2026 (axe-core 4.10.2, versão web).</b> "Antes" = commit <code>fdd38da</code> (main); "depois" = commit <code>ffb84b7</code>. Contagem de elementos com violação.
+<div class="tw"><table><thead><tr><th>Tela</th><th>Regra</th><th>Antes</th><th>Depois</th><th>Observação</th></tr></thead><tbody>
+<tr><td rowspan="4">Login</td><td>color-contrast</td><td class="n">5</td><td class="n">2</td><td>Saíram: texto branco do botão e os 2 links <code>#0ea5e9</code>. Restaram os 2 placeholders (ver abaixo).</td></tr>
+<tr><td>document-title</td><td class="n">1</td><td class="n">0</td><td>Título "Memento" na aba.</td></tr>
+<tr><td>image-alt</td><td class="n">2</td><td class="n">2</td><td>Polaroides decorativas; o <code>expo-image</code> não repassa o <code>alt</code> na web. Não resolvido.</td></tr>
+<tr><td>region</td><td class="n">7</td><td class="n">6</td><td>React Native Web não gera landmarks.</td></tr>
+<tr><td rowspan="3">Criar conta</td><td>color-contrast</td><td class="n">7</td><td class="n">5</td><td>Saíram: botão e link. Restaram os 5 placeholders.</td></tr>
+<tr><td>document-title</td><td class="n">1</td><td class="n">0</td><td>—</td></tr>
+<tr><td>region</td><td class="n">10</td><td class="n">10</td><td>Mesmo motivo.</td></tr>
+</tbody></table></div>
+<b>Sobre os placeholders:</b> o axe os lê como <code>#9ca3af</code> (2,34:1) tanto antes quanto depois. O estilo computado no navegador depois da correção é <code>#7A6C68</code> (4,65:1). O axe não resolve a variável CSS que o React Native Web usa, então esse achado é um falso positivo na ferramenta e deve ser confirmado no Accessibility Inspector (iOS) ou no Accessibility Scanner (Android). Também medidos antes: campos sem <code>aria-label</code> (0 de 2 rotulados no login) e depois (2 de 2). Telas Álbuns e Personalização não foram medidas, pois exigem a API rodando.</div>
+<div class="todo"><b>A coletar:</b>
+<div class="tw"><table><thead><tr><th>Tela</th><th>Ferramenta</th><th>Nota/erros ANTES</th><th>Correção feita</th><th>Nota/erros DEPOIS</th></tr></thead><tbody>
+<tr><td>Login</td><td>Lighthouse (Accessibility)</td><td></td><td></td><td></td></tr>
+<tr><td>Criar conta</td><td>axe DevTools</td><td></td><td></td><td></td></tr>
+<tr><td>Álbuns</td><td>WAVE</td><td></td><td></td><td></td></tr>
+<tr><td>Personalização</td><td>Accessibility Inspector</td><td></td><td></td><td></td></tr>
+</tbody></table></div>Anexe os dois relatórios (print ou PDF exportado) com data e hora.</div>
+<h3>Teste com leitor de tela</h3>
+<p>Ferramenta: <b>VoiceOver</b> (iPhone) ou <b>TalkBack</b> (Android). Tarefa completa, <b>sem olhar a tela</b>: <i>abrir o app, entrar, criar um álbum chamado "Teste", abrir o álbum e voltar para a lista</i>.</p>
+<div class="todo"><b>A coletar:</b>
+<div class="tw"><table><thead><tr><th>Passo</th><th>O que foi anunciado</th><th>Concluiu?</th><th>Problema</th></tr></thead><tbody>
+<tr><td>Campo de e-mail</td><td></td><td></td><td>Esperado hoje: só "E-mail, campo de texto" via placeholder (a confirmar)</td></tr>
+<tr><td>Erro de senha vazia</td><td></td><td></td><td>Esperado hoje: erro não anunciado (a confirmar)</td></tr>
+<tr><td>Botão Entrar</td><td></td><td></td><td></td></tr>
+<tr><td>Aba Criar álbum e folha de ações</td><td></td><td></td><td></td></tr>
+<tr><td>Abrir um álbum (card)</td><td></td><td></td><td>Esperado hoje: card sem nome (a confirmar)</td></tr>
+</tbody></table></div></div>
+<h3>Zoom 200% e texto grande</h3>
+<div class="todo"><b>A coletar:</b> prints de Login, Criar conta e Álbuns com (a) <code>Texto maior</code> ligado e (b) fonte do sistema no máximo (iOS: Ajustes → Acessibilidade → Tamanho do texto; Android: Tamanho da fonte). Marque se algum texto foi cortado ou sobreposto. Na versão web, use <kbd>Ctrl/Cmd</kbd> + para 200%.</div>
+<h3>Formulários acessíveis: o que corrigir</h3>
+<ol>
+<li>Dar <code>accessibilityLabel</code> a cada <code>Input</code> (usar o próprio texto do placeholder) e mostrar um rótulo fixo acima do campo.</li>
+<li>No texto de erro, usar <code>accessibilityRole="alert"</code> e <code>accessibilityLiveRegion="polite"</code>; marcar o campo com <code>aria-invalid</code>/<code>accessibilityState</code>.</li>
+<li>Prefixar o erro com ícone e a palavra "Erro:" para não depender de cor (a borda já reforça).</li>
+<li>Mostrar a regra da senha <b>antes</b> do erro ("8 a 16 caracteres, com maiúscula, minúscula, número e símbolo"). Hoje só aparece depois de errar.</li>
+</ol>
+<h3>Daltonismo</h3>
+<p>O app já tem "Modo daltônico", que troca rosa por azul e vermelho por laranja. Falta provar com simulação e corrigir o caso escuro + daltônico (2,39:1).</p>
+<div class="todo"><b>A coletar:</b> prints das telas Login (com erro visível) e Álbuns passados por simulação de protanopia, deuteranopia e tritanopia (plugin <i>Stark</i> ou <i>Color Blind</i> no Figma; no Mac, Accessibility Inspector → Color Filters). Conclusão esperada para anotar: o erro continua identificável pelo texto e pela borda mesmo sem distinguir vermelho/rosa.</div>
+</section>
+
+<section id="validacao">
+<h2>5. Avaliação e validação</h2>
+<h3>Avaliação heurística cruzada</h3>
+<p>Duas partes. A primeira é a <b>autoavaliação do Memento</b> feita pela leitura do código, para o grupo avaliado já chegar com respostas. A segunda é a avaliação que o <b>colega</b> faz do seu sistema (e que você faz do dele) e que precisa ser anexada.</p>
+<p>Severidade: <b>0</b> não é problema · <b>1</b> cosmético · <b>2</b> menor · <b>3</b> grave · <b>4</b> catastrófico.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Heurística</th><th>Problema</th><th>Sev.</th><th>Corrigiu ou justificou</th></tr></thead><tbody>
+<tr><td>1</td><td>H1 Visibilidade do estado</td><td>Tela inicial fica em branco enquanto verifica a sessão (<code>_layout.tsx</code>); sem indicador.</td><td class="sev">2</td><td>Corrigir: tela de abertura com logo e indicador.</td></tr>
+<tr><td>2</td><td>H1 Visibilidade do estado</td><td>Envio de várias fotos: há indicador, sem progresso (3 de 10).</td><td class="sev">2</td><td>Corrigir ou justificar.</td></tr>
+<tr><td>3</td><td>H2 Linguagem do usuário</td><td>Aba "Personalização" contém foto de perfil e sair da conta; esperado "Perfil".</td><td class="sev">2</td><td>Depende do card sorting.</td></tr>
+<tr><td>4</td><td>H3 Controle e liberdade</td><td>Sem desfazer após remover foto (há confirmação antes, bom). </td><td class="sev">1</td><td>Justificar: confirmação prévia basta.</td></tr>
+<tr><td>5</td><td>H4 Consistência</td><td>Aba "Criar álbum" também serve para entrar por QR Code. Links usam <code>sky-500</code>; botões usam rosa; "Sair" usa vermelho próprio (<code>#E0637A</code> fixo em <code>perfil.tsx</code>).</td><td class="sev">2</td><td>Corrigir: renomear para "Novo" ou "Criar ou entrar", usar tokens.</td></tr>
+<tr><td>6</td><td>H5 Prevenção de erros</td><td>Regras da senha só aparecem após o erro; data de nascimento sem seletor, mas tem máscara (bom).</td><td class="sev">3</td><td>Corrigir: mostrar regras antes.</td></tr>
+<tr><td>7</td><td>H6 Reconhecer em vez de lembrar</td><td>Rótulo do campo some ao digitar (só placeholder).</td><td class="sev">3</td><td>Corrigir: rótulo fixo.</td></tr>
+<tr><td>8</td><td>H7 Flexibilidade e eficiência</td><td>Sem busca de álbuns nem ordenação (relevante com muitos álbuns).</td><td class="sev">1</td><td>Justificar: fora do escopo da 3ª AV.</td></tr>
+<tr><td>9</td><td>H8 Estética minimalista</td><td>Login tem polaroides, nuvem, coração e onda; boa identidade, mas a promessa do app ("guardar e compartilhar fotos") só vem no subtítulo pequeno. Ver teste de 5 segundos.</td><td class="sev">2</td><td>Depende do teste.</td></tr>
+<tr><td>10</td><td>H9 Ajudar a recuperar de erros</td><td>Mensagens são boas ("Aponte a câmera para o QR Code de um álbum do Memento"). Falha: erro de campo sem anúncio para leitor de tela.</td><td class="sev">3</td><td>Corrigir (seção 4).</td></tr>
+<tr><td>11</td><td>H10 Ajuda e documentação</td><td>"Esqueceu sua senha?" não faz nada. Sem ajuda sobre o que é o QR Code.</td><td class="sev">4</td><td>Corrigir: criar fluxo e rota na API, ou remover o link até existir.</td></tr>
+<tr><td>12</td><td>H1 / H9</td><td>Não existe tela 404 para rota desconhecida.</td><td class="sev">2</td><td>Corrigir (seção 6).</td></tr>
+</tbody></table></div>
+<div class="todo"><b>A coletar: avaliação feita pelo colega.</b> Nome do avaliador, data, lista de problemas com severidade 0 a 4 e a coluna "Corrigiu ou justificou" para cada um. Anexar a planilha dele. Registrar também os problemas que <b>você</b> achou no sistema dele.</div>
+<h3>Teste A/B simples</h3>
+<p>A tela e a variável já existem no app, o que torna o teste honesto: <b>botão "Entrar" do login, rosa padrão (A) contra azul acessível (B)</b>.</p>
+<div class="ab"><div class="box"><b>Versão A</b> · contraste 2,05:1<div class="btn-a" aria-hidden="true">Entrar</div></div><div class="box"><b>Versão B</b> · contraste 7,14:1<div class="btn-b" aria-hidden="true">Entrar</div></div></div>
+<ul>
+<li><b>Hipótese:</b> a versão B é encontrada mais rápido e gera menos hesitação, especialmente com o celular em sol ou brilho baixo.</li>
+<li><b>Método:</b> 10 pessoas, 5 veem A e 5 veem B (entre sujeitos). Tarefa: "entre no app". Medir tempo até o toque e se a pessoa hesitou. Fazer os dois grupos no mesmo ambiente.</li>
+<li><b>Atenção:</b> com 10 pessoas o resultado é indicativo, não estatístico. Escreva isso na conclusão.</li>
+</ul>
+<div class="todo"><b>A coletar:</b>
+<div class="tw"><table><thead><tr><th>Participante</th><th>Versão</th><th>Tempo até tocar (s)</th><th>Hesitou?</th><th>Comentário</th></tr></thead><tbody>
+<tr><td>P1</td><td>A</td><td></td><td></td><td></td></tr><tr><td>P2</td><td>B</td><td></td><td></td><td></td></tr><tr><td>P3</td><td>A</td><td></td><td></td><td></td></tr><tr><td>P4</td><td>B</td><td></td><td></td><td></td></tr><tr><td>P5</td><td>A</td><td></td><td></td><td></td></tr><tr><td>P6</td><td>B</td><td></td><td></td><td></td></tr><tr><td>P7</td><td>A</td><td></td><td></td><td></td></tr><tr><td>P8</td><td>B</td><td></td><td></td><td></td></tr><tr><td>P9</td><td>A</td><td></td><td></td><td></td></tr><tr><td>P10</td><td>B</td><td></td><td></td><td></td></tr>
+</tbody></table></div><b>Conclusão justificada:</b> média de A, média de B, decisão adotada e por quê.</div>
+<h3>Teste de 5 segundos</h3>
+<p>Mostre a tela de login por 5 segundos (print em tela cheia), esconda e pergunte, nesta ordem, anotando a resposta <b>literal</b>:</p>
+<ol><li>"O que é esse sistema?"</li><li>"Para quem ele serve?"</li><li>"O que você lembra de ter visto?"</li><li>"Qual seria a primeira coisa que você tocaria?"</li></ol>
+<div class="todo"><b>A coletar:</b> mínimo 5 pessoas. Tabela: participante · resposta 1 · acertou (sim/parcial/não) · elemento lembrado. Critério de sucesso sugerido: 4 de 5 dizem "guardar/compartilhar fotos" ou similar. Se não, ajustar o título ("Guarde o que importa") para dizer "fotos" e "álbum".</div>
+<h3>Gravação dos testes</h3>
+<p>Os vídeos já estão prontos. Cite no portfólio, para cada teste, o nome do arquivo ou link e o minuto em que ocorre o momento-chave (ex.: "P3, 01:12, não achou o QR Code").</p>
+</section>
+
+<section id="produto">
+<h2>6. Produto e experiência</h2>
+<h3>Personas <span class="tag t-todo">Atualizar após os testes</span></h3>
+<div class="cols">
+<div class="box"><b>Marina, 24, organiza a viagem</b><p>Cria o álbum, convida o grupo e quer tudo em um lugar. <i>Dor:</i> perseguir cada pessoa por foto. <i>Aprendizado dos testes:</i> <b>[preencher]</b></p></div>
+<div class="box"><b>Carlos, 58, convidado</b><p>Recebe o QR Code, quer só enviar as fotos dele. Precisa de letras grandes e poucos passos. <i>Aprendizado dos testes:</i> <b>[preencher]</b></p></div>
+</div>
+<p>As duas personas são hipóteses coerentes com as funções do app. O que vale nota é a linha "Aprendizado": use as respostas reais do 5 segundos, A/B, card sorting e leitor de tela.</p>
+<h3>Jornada atualizada</h3>
+<div class="tw"><table><thead><tr><th>Etapa</th><th>Ação</th><th>Emoção (hipótese)</th><th>Atrito encontrado no código</th><th>Melhoria</th></tr></thead><tbody>
+<tr><td>Descobrir</td><td>Recebe o QR Code</td><td>Curiosidade</td><td>Precisa já ter o app e conta</td><td>Link de convite (existe) abre direto; falta tela explicando o app a quem não tem conta</td></tr>
+<tr><td>Cadastrar</td><td>Preenche 5 campos</td><td>Cansaço</td><td>Regras da senha só após erro</td><td>Mostrar regras antes</td></tr>
+<tr><td>Entrar no álbum</td><td>Criar → Escanear</td><td>Dúvida</td><td>Entrar está dentro de "Criar álbum"</td><td>Depende do tree testing</td></tr>
+<tr><td>Enviar fotos</td><td>Escolhe da galeria</td><td>Satisfação</td><td>Sem progresso do envio</td><td>Contador "3 de 10"</td></tr>
+<tr><td>Voltar depois</td><td>Abre o app</td><td>Segurança</td><td>Sessão mantida por refresh token (bom); tela em branco ao abrir</td><td>Tela de abertura</td></tr>
+</tbody></table></div>
+<h3>Microinterações</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Situação</th><th>Onde</th></tr></thead><tbody>
+<tr><td>Carregamento</td><td><span class="tag t-ok">Existe</span> botão com spinner, spinner no álbum e no convite, pull-to-refresh na lista</td><td>Button.tsx, album/[id].tsx</td></tr>
+<tr><td>Confirmação</td><td><span class="tag t-ok">Existe</span> "Remover foto?", "Sair da conta", "Conta criada"</td><td>Alert.alert</td></tr>
+<tr><td>Estado vazio</td><td><span class="tag t-ok">Existe</span> "Você ainda não tem álbuns. Toque no + para criar um ou entrar em um álbum compartilhado." e o de Favoritos. Álbum sem fotos: "Este álbum ainda não tem fotos." <span class="tag t-warn">Falta</span> ilustração e botão de ação ("Adicionar fotos") nos estados vazios.</td><td>home/index.tsx, favoritos.tsx, album/[id].tsx</td></tr></tr>
+<tr><td>Página 404</td><td><span class="tag t-bad">Não existe</span>. Criar <code>src/app/+not-found.tsx</code> com texto "Não encontramos esta página" e botão "Voltar para meus álbuns".</td><td>—</td></tr>
+<tr><td>Erro de rede</td><td><span class="tag t-ok">Existe</span> "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente." + "Tentar novamente"</td><td>erros.ts</td></tr>
+</tbody></table></div>
+<h3>Responsividade e áreas de toque ≥ 44 px <span class="tag t-ok">Evidência no código</span></h3>
+<div class="tw"><table><thead><tr><th>Controle</th><th>Tamanho</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Botão, campo, botão + (<code>h-14</code>)</td><td class="n">56 px</td><td><span class="tag t-ok">OK</span></td></tr>
+<tr><td>Aba central (FluidGlass)</td><td class="n">44 px</td><td><span class="tag t-ok">OK</span></td></tr>
+<tr><td>Fechar no scanner</td><td class="n">44 px</td><td><span class="tag t-ok">OK</span></td></tr>
+<tr><td>Favorito (estrela)</td><td class="n">32 px + <code>hitSlop</code> 8 = 48 px</td><td><span class="tag t-ok">OK</span></td></tr>
+<tr><td>Voltar em Criar conta</td><td class="n">40 × 40 px (+ <code>hitSlop</code> 12 = 64)</td><td><span class="tag t-ok">OK na prática</span>; aumentar o visual para 44</td></tr>
+<tr><td>Fechar e remover no visualizador de foto</td><td class="n">40 × 40 px (+ <code>hitSlop</code> 12 = 64)</td><td><span class="tag t-ok">OK na prática</span>; o botão de fechar ainda não tem <code>accessibilityLabel</code></td></tr>
+<tr><td>Botão da câmera no avatar</td><td class="n">30 × 30 px (+ <code>hitSlop</code> 8 = 46)</td><td><span class="tag t-ok">OK na prática</span></td></tr>
+<tr><td>"Esqueceu sua senha?", "Criar conta", "Entrar" (links)</td><td class="n">altura do texto (~20 px)</td><td><span class="tag t-bad">Abaixo de 44</span>; usar <code>min-h-11</code> e <code>py-2</code></td></tr>
+</tbody></table></div>
+<div class="todo"><b>A coletar:</b> prints das telas Login e Álbuns em 3 larguras (iPhone SE 375, iPhone 15 390, Android 360) mostrando que nada quebra.</div>
+<h3>Linguagem</h3>
+<p>Pontos fortes: mensagens em português simples, sem código técnico ("Muitas tentativas. Aguarde um instante e tente novamente."; "Este convite não existe mais ou foi substituído pelo dono do álbum."). Pontos a revisar:</p>
+<ul>
+<li>"Convite inválido" não diz o que fazer. Acrescentar "Peça ao dono um novo QR Code".</li>
+<li>"Alterar foto de perfil" vs. "Personalização": termos diferentes para a mesma área.</li>
+<li>"Sessão expirada" é compreensível, mas "Entre novamente para continuar" diz o próximo passo.</li>
+</ul>
+</section>
+
+<section id="changelog">
+<h2>7. Changelog desde a 2ª avaliação</h2>
+<div class="box"><b>Marco da 2ª AV:</b> não consta no repositório. Marque aqui a data dela <b>[__/__/2026]</b> e mantenha só as linhas posteriores. Abaixo estão todos os commits, com o motivo inferido de cada um.</div>
+<div class="tw"><table><thead><tr><th>Data</th><th>Mudança</th><th>Por quê</th></tr></thead><tbody>
+<tr><td class="n">14/10</td><td>Nova paleta de cores</td><td>Identidade rosa + neutros quentes</td></tr>
+<tr><td class="n">14/10</td><td>Refatoração para <code>features/</code> (albums, auth)</td><td>Rotas pequenas, regras fora da tela</td></tr>
+<tr><td class="n">14/10</td><td>Texto maior (acessibilidade)</td><td>Leitura para baixa visão e idosos</td></tr>
+<tr><td class="n">14/10</td><td>Tema escuro</td><td>Conforto visual à noite</td></tr>
+<tr><td class="n">21/10</td><td>Modo daltônico</td><td>Cores que não dependem de rosa/vermelho</td></tr>
+<tr><td class="n">21/10</td><td>Escanear QR Code, adicionar e remover fotos</td><td>Fecha a tarefa principal: compartilhar</td></tr>
+<tr><td class="n">24/11</td><td>Backend .NET 8 e integração: login real, refresh token rotativo, upload com validação por assinatura de arquivo, convite por link/QR</td><td>Sair de dados falsos para dados reais, com segurança</td></tr>
+<tr><td class="n">02/12</td><td><b>Feito nesta entrega:</b> <code>accessibilityLabel</code> em todos os campos; erro com ícone, prefixo "Erro:", <code>alert</code> e live region, em 14 px; dica da senha visível antes do erro; paleta corrigida (botão <code>#B0386A</code> 5,80:1, links <code>#0369A1</code> 5,93:1, erro <code>#B3263E</code> 6,43:1, erro escuro+daltônico <code>#FF9A7A</code> 7,68:1, placeholder <code>#7A6C68</code> 4,65:1, borda do campo <code>#9C8F8A</code> 2,89:1); página 404 (<code>+not-found.tsx</code>); links e botão de olho com altura mínima de 44 px; rótulos em voltar, fechar foto, card de álbum e sair; link "Esqueceu sua senha?" removido até a API ter a rota</td><td>Achados das seções 4 a 6 (H5, H6, H9, H10)</td></tr>
+</tbody></table></div>
+<div class="todo"><b>A coletar:</b> o código foi alterado mas não commitado nem testado em dispositivo. Faça o commit, cole o hash na linha acima e rode os relatórios "depois".</div>
+</section>
+
+<section id="apresentacao">
+<h2>8. Apresentação</h2>
+<p>Cada aluno recebe uma pergunta. Prepare resposta curta e com evidência para estas:</p>
+<ol>
+<li>Qual problema de usabilidade você corrigiu e como provou que melhorou?</li>
+<li>Por que o modo daltônico usa azul e laranja, e como isso foi verificado?</li>
+<li>Qual resultado do teste mudou uma decisão de design?</li>
+<li>Como o leitor de tela se comporta ao criar um álbum?</li>
+<li>O que no Figma é exatamente igual ao código e o que é diferente?</li>
+<li>Por que o link de convite é permanente e o que acontece se vazar? (Resposta: o dono regenera o link e o antigo deixa de valer.)</li>
+</ol>
+</section>
+
+<section id="checklist">
+<h2>9. Checklist da 3ª AV</h2>
+<div class="tw"><table><thead><tr><th>Requisito</th><th>Neste documento</th><th>Falta você fazer</th></tr></thead><tbody>
+<tr><td>Heurística cruzada</td><td>Tabela de autoavaliação com severidade</td><td>Anexar avaliação do colega e as respostas "corrigiu/justificou"</td></tr>
+<tr><td>Teste A/B</td><td>Hipótese, versões, método</td><td>Rodar com 10 pessoas e concluir</td></tr>
+<tr><td>5 segundos</td><td>Roteiro e critério</td><td>Rodar com 5 pessoas</td></tr>
+<tr><td>Gravação</td><td>—</td><td>Citar arquivos e minutos (vídeo já pronto)</td></tr>
+<tr><td>Relatório automático antes/depois</td><td>Modelo e telas</td><td>Rodar Lighthouse/WAVE/axe duas vezes</td></tr>
+<tr><td>Leitor de tela</td><td>Roteiro e tabela</td><td>Executar e preencher</td></tr>
+<tr><td>Zoom 200%</td><td>Risco apontado</td><td>Prints</td></tr>
+<tr><td>Formulários e daltonismo</td><td>Revisão e correções listadas</td><td>Aplicar no código e simular no Figma</td></tr>
+<tr><td>Design system</td><td>Paleta, tipografia, espaçamento, estados</td><td>Figma: componentes e comparação</td></tr>
+<tr><td>Card sorting, tree test</td><td>Cartões, tarefas, mapa e fluxo</td><td>Aplicar e registrar mudança no menu</td></tr>
+<tr><td>Personas e jornada</td><td>Rascunho</td><td>Linhas "Aprendizado"</td></tr>
+<tr><td>Microinterações, 44 px, linguagem</td><td>Auditoria completa</td><td>Criar 404 e ajustar alvos</td></tr>
+<tr><td>Changelog</td><td>Tabela</td><td>Data da 2ª AV</td></tr>
+</tbody></table></div>
+<footer>Contrastes calculados pela fórmula de luminância relativa do WCAG 2.2. Dados de código lidos em 02/12/2026 dos repositórios Memento e Memento.backend.</footer>
+</section>
+</main>
+</div>

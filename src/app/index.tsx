@@ -82,6 +82,10 @@ export default function TelaInicial() {
                 source="https://picsum.photos/seed/sunset/200/250"
                 style={{ width: 90, height: 110 }}
                 contentFit="cover"
+                alt="Foto de exemplo"
+                role="presentation"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
               />
               <AccessibleText className="absolute -bottom-2 -left-3 text-[28px]">🌸</AccessibleText>
             </View>
@@ -93,6 +97,10 @@ export default function TelaInicial() {
                 source="https://picsum.photos/seed/field/200/250"
                 style={{ width: 90, height: 110 }}
                 contentFit="cover"
+                alt="Foto de exemplo"
+                role="presentation"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
               />
               <AccessibleText className="absolute -bottom-1 -right-2 text-[28px]">🌸</AccessibleText>
             </View>
@@ -109,7 +117,7 @@ export default function TelaInicial() {
           {/* Textos */}
           <View className="z-10 mb-6 mt-5 items-center">
             <AccessibleText className="mb-2 text-2xl font-bold text-memento-ink dark:text-memento-ink-dark">Guarde o que importa.</AccessibleText>
-            <AccessibleText className="text-sm text-[#666666] dark:text-memento-muted-dark">
+            <AccessibleText className="text-sm text-memento-muted dark:text-memento-muted-dark">
               Compartilhe momentos. Crie{" "}
               <AccessibleText className="font-bold text-memento-ink dark:text-memento-ink-dark">memórias.</AccessibleText>
             </AccessibleText>
@@ -143,15 +151,11 @@ export default function TelaInicial() {
               mensagemErro={erroSenha}
             />
 
-            <TouchableOpacity className="mb-6 self-end">
-              <AccessibleText className="text-sm font-medium text-sky-500">
-                Esqueceu sua senha?
-              </AccessibleText>
-            </TouchableOpacity>
+            <View className="mb-4" />
 
             {erroGeral && (
               <AccessibleText
-                className={`mb-4 text-center text-sm ${modoDaltonico ? "text-memento-accessible-danger" : "text-memento-danger"}`}
+                className={`mb-4 text-center text-sm ${modoDaltonico ? "text-memento-accessible-danger dark:text-memento-accessible-danger-dark" : "text-memento-danger dark:text-memento-danger-dark"}`}
                 accessibilityRole="alert"
               >
                 {erroGeral}
@@ -163,8 +167,8 @@ export default function TelaInicial() {
             <View className="flex-row items-center justify-center">
               <AccessibleText className="text-sm text-memento-muted dark:text-memento-muted-dark">Ainda não tem uma conta? </AccessibleText>
               <Link href="/criar-conta" asChild>
-                <TouchableOpacity>
-                  <AccessibleText className="text-sm font-semibold text-sky-500">Criar conta</AccessibleText>
+                <TouchableOpacity className="min-h-11 justify-center px-1" accessibilityRole="link">
+                  <AccessibleText className="text-sm font-semibold text-memento-link dark:text-memento-link-dark">Criar conta</AccessibleText>
                 </TouchableOpacity>
               </Link>
             </View>

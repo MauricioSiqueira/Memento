@@ -75,7 +75,7 @@ export function FolhaAcoes({ visivel, aoFechar, opcoes, titulo, alturaFracao = 0
                     color={opcao.destrutiva ? COR_DESTRUTIVA : temaEscuro ? '#FFF8F6' : COR_TEXTO}
                   />
                 )}
-                <AccessibleText className={`text-base ${opcao.destrutiva ? 'text-memento-danger' : 'text-memento-ink dark:text-memento-ink-dark'}`}>
+                <AccessibleText className={`text-base ${opcao.destrutiva ? 'text-memento-danger dark:text-memento-danger-dark' : 'text-memento-ink dark:text-memento-ink-dark'}`}>
                   {opcao.rotulo}
                 </AccessibleText>
               </Pressable>
